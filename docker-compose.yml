@@ -1,0 +1,56 @@
+services:
+  socialnet-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: socialnet-app
+    restart: always
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    networks:
+      - socialnet-net
+    depends_on:
+      - socialnet-db
+      - socialnet-redis
+
+  socialnet-web:
+    image: nginx:alpine
+    container_name: socialnet-web
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - socialnet-app
+    networks:
+      - socialnet-net
+
+  socialnet-db:
+    image: mysql:8.0
+    container_name: socialnet-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: socialnet_db
+      MYSQL_USER: socialnet_user
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - socialnet-db-data:/var/lib/mysql
+    networks:
+      - socialnet-net
+
+  socialnet-redis:
+    image: redis:alpine
+    container_name: socialnet-redis
+    restart: always
+    networks:
+      - socialnet-net
+
+volumes:
+  socialnet-db-data:
+
+networks:
+  socialnet-net:
