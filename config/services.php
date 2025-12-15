@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'universities' => [
+        'url' => env('UNIVERSITIES_API_URL'),
+        'country' => env('UNIVERSITIES_DEFAULT_COUNTRY'),
+    ],
+
 ];
