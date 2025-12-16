@@ -10,6 +10,35 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
+    /**
+     * @OA\Post(
+     * path="/api/login",
+     * summary="Iniciar sesión y obtener token",
+     * tags={"Autenticación"},
+     * @OA\RequestBody(
+     * required=true,
+     * @OA\JsonContent(
+     * required={"email","password"},
+     * @OA\Property(property="email", type="string", format="email", example="test@example.com"),
+     * @OA\Property(property="password", type="string", format="password", example="password")
+     * )
+     * ),
+     * @OA\Response(
+     * response=200,
+     * description="Login exitoso",
+     * @OA\JsonContent(
+     * @OA\Property(property="message", type="string", example="Login successful"),
+     * @OA\Property(property="access_token", type="string", example="1|gH7..."),
+     * @OA\Property(property="token_type", type="string", example="Bearer"),
+     * @OA\Property(property="user", type="object")
+     * )
+     * ),
+     * @OA\Response(
+     * response=422,
+     * description="Error de validación"
+     * )
+     * )
+     */
     public function login(Request $request)
     {
         $request->validate([
@@ -35,6 +64,18 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * @OA\Post(
+     * path="/api/logout",
+     * summary="Cerrar sesión (Revocar token)",
+     * tags={"Autenticación"},
+     * security={{"bearerAuth":{}}}, 
+     * @OA\Response(
+     * response=200,
+     * description="Logout exitoso"
+     * )
+     * )
+     */
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
