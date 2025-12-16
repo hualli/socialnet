@@ -1,59 +1,137 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚀 SocialNet - Sistema de Gestión Académica
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+SocialNet es una demo web diseñada para la gestión de alumnos. Este proyecto implementa una arquitectura híbrida robusta: un panel administrativo dinámico con **Livewire** y una **API RESTful** documentada con Swagger.
 
-## About Laravel
+## 🛠️ Stack Tecnológico
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+El proyecto está construido sobre **Laravel 12** utilizando contenedores Docker para un entorno de desarrollo consistente.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* **Backend:** PHP 8.3, Laravel 12.
+* **Base de Datos:** MySQL 8.0.
+* **Frontend:** Livewire 3, Tailwind CSS, Blade.
+* **API:** Laravel Sanctum (Auth), API Resources, Policies.
+* **Documentación:** Swagger (OpenAPI 3.0) con L5-Swagger.
+* **Testing:** Pest PHP.
+* **Infraestructura:** Docker & Docker Compose (Nginx, PHP-FPM, MySQL, PHPMyAdmin).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ⚙️ Instalación y Puesta en Marcha
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Sigue estos pasos para levantar el proyecto en tu entorno local.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Clonar el repositorio
 
-## Laravel Sponsors
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd socialnet
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Configurar variables de entorno
 
-### Premium Partners
+Copia el archivo de ejemplo para crear tu configuración local:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+cp .env.example .env
+```
 
-## Contributing
+> **Importante:** Asegúrate de que las credenciales de base de datos en el archivo `.env` coincidan con las de tu `docker-compose.yml` (Generalmente `DB_HOST=socialnet-db`).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Levantar contenedores Docker
 
-## Code of Conduct
+Levanta la infraestructura completa con Docker Compose:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+docker-compose up -d
+```
 
-## Security Vulnerabilities
+### 4. Instalar dependencias y preparar la App
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Ejecuta los siguientes comandos para instalar las dependencias de PHP y configurar la base de datos dentro del contenedor:
 
-## License
+```bash
+# Instalar dependencias de backend
+docker-compose exec socialnet-app composer install
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Generar clave de encriptación de Laravel
+docker-compose exec socialnet-app php artisan key:generate
+
+# Correr migraciones y seeders (Datos de prueba iniciales)
+docker-compose exec socialnet-app php artisan migrate --seed
+
+# Generar la documentación de la API (Swagger)
+docker-compose exec socialnet-app php artisan l5-swagger:generate
+```
+
+### 5. Frontend (Opcional)
+
+Si necesitas compilar los assets de CSS/JS (Tailwind/Vite):
+
+```bash
+docker-compose exec socialnet-app npm install
+docker-compose exec socialnet-app npm run build
+```
+
+🚀 **¡Listo!** Accede a la aplicación en: **http://localhost:8080**
+
+---
+
+## 📖 Documentación de la API (Swagger)
+
+La API cuenta con documentación interactiva bajo el estándar OpenAPI. Puedes probar los endpoints directamente desde el navegador, ver los esquemas de datos y las respuestas de error.
+
+👉 **URL de la documentación:** [http://localhost:8080/api/documentation](http://localhost:8080/api/documentation)
+
+### Endpoints Principales:
+
+* `POST /api/login`: Obtener token Bearer.
+* `GET /api/students`: Listado de estudiantes (paginado).
+* `POST /api/students`: Crear estudiante.
+* `GET /api/students/{id}`: Ver detalle.
+* `PUT /api/students/{id}`: Actualizar.
+* `DELETE /api/students/{id}`: Eliminar.
+
+### 🔐 Cómo autenticarse en Swagger
+
+Para probar los endpoints protegidos dentro de la documentación:
+1.  Ejecuta el endpoint `/api/login` con un usuario válido.
+2.  Copia el `access_token` de la respuesta JSON.
+3.  Haz clic en el botón **Authorize** (arriba a la derecha).
+4.  Pega el token y confirma.
+
+---
+
+## ✅ Tests Automatizados
+
+El proyecto utiliza **Pest PHP** para pruebas de integración (Feature Tests), asegurando la calidad del código, las validaciones y la seguridad de la API.
+
+Para ejecutar la suite completa de pruebas:
+
+```bash
+docker-compose exec socialnet-app php artisan test
+```
+
+Para ejecutar solamente los tests del módulo de Estudiantes:
+
+```bash
+docker-compose exec socialnet-app php artisan test --filter=StudentTest
+```
+
+---
+
+## 📂 Estructura del Proyecto
+
+La arquitectura sigue las mejores prácticas de Laravel:
+
+* `app/Http/Controllers/Api`: Controladores de la API.
+* `app/Http/Resources`: Transformación de datos JSON (API Resources).
+* `app/Http/Requests`: Validaciones de formularios (Form Requests).
+* `app/Services`: Lógica de negocio (Service Pattern).
+* `tests/Feature/Api`: Tests de integración de la API con Pest.
+* `docker/`: Configuración de Nginx, PHP y Dockerfile.
+
+---
+
+## 👤 Autor
+
+Desarrollado con ❤️ por **Roberto** como parte de su portfolio profesional Full Stack.
