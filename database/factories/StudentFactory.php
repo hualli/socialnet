@@ -21,7 +21,7 @@ class StudentFactory extends Factory
             'last_name' => fake()->lastName(),
             'dni' => fake()->unique()->numerify('########'),
             'email' => fake()->unique()->safeEmail(),
-            'university' => fake()->randomElement(['UBA', 'UTN', 'UNLP']),
+            'university' => fake()->randomElement(['Universidad Atlantida Argentina', 'Universidad Austral Buenos Aires', 'Universidad CAECE, Buenos Aires']),
             'is_active' => true,
             'profile_photo_path' => null,
         ];

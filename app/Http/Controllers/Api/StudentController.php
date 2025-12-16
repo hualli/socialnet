@@ -10,6 +10,7 @@ use App\Http\Requests\UpdateStudentRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 use App\Http\Resources\StudentResource;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class StudentController extends Controller
 {
@@ -32,20 +33,20 @@ class StudentController extends Controller
      * @OA\Property(property="id", type="integer", example=1),
      * @OA\Property(property="full_name", type="string", example="Juan Perez"),
      * @OA\Property(property="email", type="string", example="juan@test.com"),
-     * @OA\Property(property="university", type="string", example="UTN")
+     * @OA\Property(property="university", type="string", example="Instituto de Enseñanza Superior del Ejército")
      * ))
      * )
      * ),
      * @OA\Response(response=401, description="No autenticado")
      * )
      */
-    public function index(): JsonResponse
+    public function index(): AnonymousResourceCollection
     {
         $this->authorize('viewAny', Student::class);
 
         $students = $this->studentService->list(10);
 
-        return response()->json(StudentResource::collection($students));
+        return StudentResource::collection($students);
     }
 
     /**
@@ -62,7 +63,7 @@ class StudentController extends Controller
      * @OA\Property(property="last_name", type="string", example="Gomez"),
      * @OA\Property(property="dni", type="string", example="12345678"),
      * @OA\Property(property="email", type="string", format="email", example="maria@test.com"),
-     * @OA\Property(property="university", type="string", example="UBA"),
+     * @OA\Property(property="university", type="string", example="Instituto de Enseñanza Superior del Ejército"),
      * @OA\Property(property="is_active", type="boolean", example=true)
      * )
      * ),
@@ -120,11 +121,11 @@ class StudentController extends Controller
      * @OA\Response(response=404, description="Estudiante no encontrado")
      * )
      */
-    public function show(Student $student): JsonResponse
+    public function show(Student $student): StudentResource
     {
         $this->authorize('view', $student);
 
-        return response()->json(new StudentResource($student));
+        return new StudentResource($student);
     }
 
     /**
